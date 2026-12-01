@@ -1429,6 +1429,9 @@
         border-radius: 18px;
         padding: 18px;
       }
+      .g2c > .gc {
+        container: dashboard-panel / inline-size;
+      }
       .gc h4 {
         margin: 0 0 14px;
         font-size: 15px;
@@ -1566,8 +1569,8 @@
       }
       .rw {
         display: grid;
-        grid-template-columns: 1.1fr 1.3fr auto;
-        gap: 16px;
+        grid-template-columns: minmax(0, 1fr) clamp(76px, 30cqi, 138px);
+        gap: 10px;
         align-items: center;
         padding: 12px 14px;
         border-radius: 12px;
@@ -1579,9 +1582,20 @@
         font-size: 14px;
         display: block;
       }
+      .rw b,
       .rw small {
+        display: block;
+        line-height: 1.45;
+      }
+      .rw small {
+        margin-top: 2px;
         color: var(--mu);
         font-size: 12px;
+      }
+      .rw-meter {
+        display: grid;
+        gap: 5px;
+        text-align: right;
       }
       .rw i {
         height: 5px;
@@ -3774,69 +3788,6 @@ footer nav a:hover {
 }
 
 /* Homepage section refinements: keep the established layout, make each panel specific. */
-.release-board {
-  padding: clamp(24px, 4.5vw, 58px);
-}
-.release-board::before,
-.release-board::after {
-  opacity: 0.2;
-}
-.release-board-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  color: var(--tx);
-  font-size: 14px;
-}
-.release-board-head .mono {
-  color: var(--amb);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.release-check-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 42px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.release-check {
-  display: grid;
-  grid-template-columns: 38px minmax(0, 1fr);
-  gap: 5px 16px;
-  align-content: start;
-  padding: 23px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-.release-check-index {
-  grid-row: span 2;
-  color: var(--amb);
-  font-size: 12px;
-  padding-top: 3px;
-}
-.release-check h3 {
-  margin: 0;
-  color: var(--tx);
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-.release-check p {
-  margin: 0;
-  color: var(--mu);
-  font-size: 13px;
-  line-height: 1.65;
-}
-.release-board-note {
-  margin: 18px 0 0;
-  color: var(--mu);
-  font-size: 11px;
-}
 .delivery-intro {
   max-width: 780px;
   margin: 0;
@@ -3941,27 +3892,11 @@ a.standards-row:hover {
   }
 }
 @media (max-width: 900px) {
-  .release-check-list {
-    gap: 0 26px;
-  }
   .std {
     gap: 38px;
   }
 }
 @media (max-width: 640px) {
-  .release-check-list {
-    grid-template-columns: 1fr;
-  }
-  .release-board-head {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .release-check {
-    grid-template-columns: 30px minmax(0, 1fr);
-    gap: 5px 12px;
-    padding: 18px 0;
-  }
   .delivery-intro {
     font-size: 14px;
   }
@@ -4033,15 +3968,15 @@ a.standards-row:hover {
   .operations-dashboard-note a {
     align-self: flex-start;
   }
+}
+
+@container dashboard-panel (width < 350px) {
   .rw {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 7px 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
   }
-  .rw > i {
-    grid-column: 1;
-  }
-  .rw > span {
-    grid-column: 2;
-    grid-row: 1 / span 2;
+  .rw-meter {
+    justify-self: end;
+    width: min(138px, 100%);
   }
 }

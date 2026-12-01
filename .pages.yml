@@ -442,9 +442,6 @@ content:
                       - name: value
                         type: number
                         required: true
-          - name: telemetryEyebrow
-            type: string
-            required: true
           - name: readinessEyebrow
             type: string
             required: true
@@ -484,18 +481,20 @@ content:
               - name: description
                 type: text
                 required: true
-          - name: releaseChecks
-            label: Example release checks
+          - name: orderJourney
+            label: Order journey
             type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{title}"
             fields:
+              - name: eyebrow
+                type: string
+                required: true
               - name: title
                 type: string
                 required: true
-              - name: question
+              - name: intro
+                type: text
+                required: true
+              - name: context
                 type: text
                 required: true
           - name: referencesIntro

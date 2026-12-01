@@ -256,20 +256,26 @@
     "operationsWorkflows": [
       {
         "title": "Vehicle discovery",
-        "description": "Browse listings and find auctions to follow.",
+        "description": "Browse vehicle listings.",
         "progress": 100,
         "status": "Ready"
       },
       {
         "title": "Vehicle details",
-        "description": "Review specifications and auction information before taking action.",
+        "description": "Review specs and auction details.",
         "progress": 92,
         "status": "Ready"
       },
       {
         "title": "Auction participation",
-        "description": "Follow and participate in vehicle auctions from the mobile app.",
+        "description": "Follow and bid in auctions.",
         "progress": 84,
+        "status": "In review"
+      },
+      {
+        "title": "Auction invoices",
+        "description": "View amounts and invoice status.",
+        "progress": 80,
         "status": "In review"
       }
     ],
@@ -277,23 +283,30 @@
       {
         "category": "Mobile clients",
         "title": "Flutter",
-        "description": "One application experience across iOS and Android.",
+        "description": "iOS and Android app.",
         "signal": "126 ms",
         "coverage": 92
       },
       {
         "category": "Backend",
         "title": ".NET",
-        "description": "APIs and business records behind the mobile experience.",
+        "description": "APIs and business records.",
         "signal": "99.9%",
         "coverage": 87
       },
       {
         "category": "Realtime data",
         "title": "Firebase Realtime Database",
-        "description": "Realtime data layer connected to the mobile application.",
+        "description": "Live auction updates.",
         "signal": "84 ms",
         "coverage": 95
+      },
+      {
+        "category": "Marketplace workflow",
+        "title": "Vehicle listings",
+        "description": "Load the auction catalog.",
+        "signal": "64 ms",
+        "coverage": 90
       }
     ],
     "operationsEvidenceNote": "All charts, service signals and readiness values below are illustrative sample data, not SazCars production telemetry.",
@@ -350,7 +363,6 @@
         }
       ]
     },
-    "telemetryEyebrow": "Release readiness",
     "standardsEyebrow": "Engineering standards",
     "practices": [
       {
@@ -392,28 +404,12 @@
         "href": "https://mas.owasp.org/MASVS/"
       }
     ],
-    "releaseChecks": [
-      {
-        "title": "Access and permissions",
-        "question": "Can each role perform only its intended actions?"
-      },
-      {
-        "title": "Core workflows",
-        "question": "Can users complete the important tasks from start to finish?"
-      },
-      {
-        "title": "Integrations and failures",
-        "question": "What does the product do when a connected service times out or returns an error?"
-      },
-      {
-        "title": "Deployment and recovery",
-        "question": "Are release, rollback and recovery steps clear to the people responsible?"
-      },
-      {
-        "title": "Monitoring and response",
-        "question": "Can the team see a problem and identify who handles it?"
-      }
-    ],
+    "orderJourney": {
+      "eyebrow": "Engineering in practice",
+      "title": "How an online order reaches the door.",
+      "intro": "A connected commerce system carries the order from checkout to warehouse fulfilment and keeps the customer informed through delivery.",
+      "context": "Illustrative fulfilment map."
+    },
     "readinessEyebrow": "Platform readiness",
     "readinessTitle": "Build for the way the product will run.",
     "readinessIntro": "We design around identity, data, integrations, verification and operations so teams can run the product with clear responsibilities.",

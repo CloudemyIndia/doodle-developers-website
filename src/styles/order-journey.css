@@ -1,0 +1,37 @@
+.journey-intro { padding-bottom: clamp(12px, 3vw, 34px); }
+.journey-intro h2 { font-size: clamp(38px, 6vw, 76px); max-width: 19ch; }
+.journey-intro > p:not(.section-kicker), .journey-intro small { color: var(--mu); }
+.journey-intro > p:not(.section-kicker) { max-width: 64ch; }
+.journey-map { margin: 0; }
+.journey-viewport { position: relative; max-width: 1380px; margin-inline: auto; height: clamp(290px, 54vw, 730px); background: radial-gradient(ellipse at 50% 50%, #251a14 0%, transparent 69%); }
+.journey-viewport canvas { display: block; width: 100%; height: 100%; }
+[data-order-journey]:not([data-ready]) .journey-viewport { height: 0; overflow: hidden; }
+.journey-map figcaption { padding-bottom: 12px; }
+.journey-handoffs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 44px); list-style: none; padding: 0; margin: 0; }
+.journey-handoffs li { display: grid; align-content: start; gap: 5px; padding-top: 13px; border-top: 1px solid #604737; }
+.journey-handoffs strong { font-size: 15px; color: #f4efe9; }
+.journey-handoffs span { font-size: 14px; color: var(--mu); }
+[data-stage="0"] .journey-handoffs li:nth-child(1),
+[data-stage="1"] .journey-handoffs li:nth-child(2),
+[data-stage="2"] .journey-handoffs li:nth-child(3) { border-color: var(--amb); }
+.journey-map button { margin-top: 16px; min-height: 44px; padding: 5px 12px; background: transparent; color: var(--amb); border: 1px solid #76583d; border-radius: 5px; cursor: pointer; font: inherit; }
+.journey-map button:hover { background: #291d14; }
+.journey-map [hidden] { display: none; }
+@media (max-width: 620px) {
+  .journey-handoffs { grid-template-columns: 1fr; }
+}
+
+.journey-event {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -100%);
+  padding: 6px 10px;
+  border: 1px solid #9a7452;
+  border-radius: 5px;
+  color: #fff2dd;
+  background: #201710;
+  font-size: clamp(10px, 1.1vw, 13px);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}

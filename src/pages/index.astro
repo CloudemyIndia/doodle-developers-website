@@ -1,10 +1,24 @@
 ---
-import { getCollection } from "astro:content";
+import { getEntry } from "astro:content";
+import OrderJourney from "../components/OrderJourney.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
-const [entry] = await getCollection("homepage");
-if (!entry) throw new Error("Homepage content is missing from the homepage collection.");
-const page = entry.data;
+async function loadHomepage() {
+  if (import.meta.env.DEV) {
+    // Read the same CMS entry without depending on the dev collection store during HMR.
+    const [{ homepageSchema }, { default: source }] = await Promise.all([
+      import("../content/homepage-schema"),
+      import("../content/homepage/home.json"),
+    ]);
+    return homepageSchema.parse(source);
+  }
+
+  const entry = await getEntry("homepage", "home");
+  if (!entry) throw new Error("Homepage content is missing from the homepage collection.");
+  return entry.data;
+}
+
+const page = await loadHomepage();
 const foundationIcons = ["◈", "⌘", "↯", "◎", "↗"];
 const deliverySteps = page.process.deliveryItems;
 const referenceStages = ["Design", "Build", "Build"];
@@ -304,6 +318,7 @@ const structuredData = {
           </div>
         </div>
       </section>
+      <OrderJourney content={page.engineering.orderJourney} />
       <section class="engineering-system-section" id="engineering-system">
         <div class="wrap">
           <div class="engineering-system-title">
@@ -386,16 +401,20 @@ const structuredData = {
                     <h4>Service health <small class="dashboard-sample-label">Sample signals</small></h4>
                     {page.engineering.operationsLayers.map((item) => <div class="rw">
                       <div><b>{item.title}</b><small>{item.description}</small></div>
-                      <i aria-hidden="true"><u style={`--w:${item.coverage}%`}></u></i>
-                      <span>{item.signal}</span>
+                      <div class="rw-meter">
+                        <span>{item.signal}</span>
+                        <i aria-hidden="true"><u style={`--w:${item.coverage}%`}></u></i>
+                      </div>
                     </div>)}
                   </div>
                   <div class="gc">
                     <h4>Module readiness <small class="dashboard-sample-label">Example status</small></h4>
                     {page.engineering.operationsWorkflows.map((item) => <div class="rw">
                       <div><b>{item.title}</b><small>{item.description}</small></div>
-                      <i aria-hidden="true"><u style={`--w:${item.progress}%`}></u></i>
-                      <span>{item.status}</span>
+                      <div class="rw-meter">
+                        <span>{item.status}</span>
+                        <i aria-hidden="true"><u style={`--w:${item.progress}%`}></u></i>
+                      </div>
                     </div>)}
                   </div>
                 </div>
@@ -405,26 +424,6 @@ const structuredData = {
           <div class="operations-dashboard-note">
             <p>{page.engineering.operationsEvidenceNote}</p>
             <a href={operationsProject.href} target="_blank" rel="noreferrer">Read the SazCars project story <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </section>
-      <section id="telemetry">
-        <div class="wrap">
-          <div class="shd">
-            <p class="section-kicker">{page.engineering.telemetryEyebrow}</p>
-            <h2>What we check before release.</h2>
-            <p class="mu">The checks below are example questions for a release review. The exact review follows the product’s users, workflows and integrations.</p>
-          </div>
-          <div class="gbg release-board" id="gl" aria-label="Example release checklist">
-            <div class="release-board-head"><span>Release readiness</span><span class="mono">Example checks</span></div>
-            <ol class="release-check-list">
-              {page.engineering.releaseChecks.map((item, index) => <li class="release-check">
-                <span class="release-check-index mono">0{index + 1}</span>
-                <h3>{item.title}</h3>
-                <p>{item.question}</p>
-              </li>)}
-            </ol>
-            <p class="release-board-note">These are review prompts, not reported product metrics or completed checks.</p>
           </div>
         </div>
       </section>
@@ -543,7 +542,7 @@ const structuredData = {
             <a href="#architecture">Reference architecture</a
             ><a href="#standards">Standards and compliance</a
             ><a href="#delivery">Delivery model</a
-            ><a href="#telemetry">Release checks</a><a href="#faq">FAQ</a>
+            ><a href="#telemetry">Order journey</a><a href="#faq">FAQ</a>
           </nav>
           <nav aria-label="Company">
             <h5>Company</h5>
@@ -720,7 +719,7 @@ const structuredData = {
           { threshold: 0.15 },
         );
         document
-          .querySelectorAll(".fr,.pn,.st,.shd,.offer-item,.release-check,.faq details,.mq")
+          .querySelectorAll(".fr,.pn,.st,.shd,.offer-item,.faq details,.mq")
           .forEach(function (e) {
             e.classList.add("rv");
             io.observe(e);

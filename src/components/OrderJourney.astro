@@ -1,0 +1,57 @@
+---
+import "../styles/order-journey.css";
+
+interface Props {
+  content: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    context: string;
+  };
+}
+
+const { content } = Astro.props;
+---
+
+<section class="order-journey" id="telemetry" aria-labelledby="order-journey-title">
+  <header class="wrap journey-intro">
+    <p class="section-kicker">{content.eyebrow}</p>
+    <h2 id="order-journey-title">{content.title}</h2>
+    <p>{content.intro}</p>
+    <small>{content.context}</small>
+  </header>
+  <div data-order-journey>
+    <figure class="journey-map">
+      <div class="journey-viewport">
+        <canvas aria-hidden="true"></canvas>
+        <span class="journey-event" aria-hidden="true" hidden></span>
+      </div>
+      <figcaption class="wrap">
+        <ol class="journey-handoffs" aria-label="E-commerce engineering workflow">
+          <li><strong>Storefront & checkout</strong><span>Product previews help shoppers choose. Checkout validates the cart and creates the order.</span></li>
+          <li><strong>Order API & warehouse</strong><span>The order API sends item quantities and fulfilment instructions to the warehouse. Staff confirm packing before dispatch.</span></li>
+          <li><strong>Carrier & tracking</strong><span>The carrier receives the shipment details. Tracking events update the customer’s order through delivery.</span></li>
+        </ol>
+        <button type="button" hidden>Pause movement</button>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-order-journey]");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  if (root) {
+    const observer = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      try {
+        const { mountOrderJourney } = await import("../scripts/order-journey.js");
+        mountOrderJourney(root, motion);
+      } catch (error) {
+        console.warn("The order journey could not start.", error);
+      }
+    }, { rootMargin: "550px 0px" });
+    observer.observe(root);
+  }
+</script>
