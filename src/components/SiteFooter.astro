@@ -1,0 +1,31 @@
+---
+interface Props {
+  isHomepage?: boolean;
+}
+
+const { isHomepage = false } = Astro.props;
+const links = [
+  { label: "Products", home: "#products", route: "/products/" },
+  { label: "Services", home: "#services", route: "/services/" },
+  { label: "Process", home: "#process", route: "/process/" },
+  { label: "Work", home: "#work", route: "/work/" },
+  { label: "Contact", home: "#contact", route: "/contact/" },
+];
+---
+
+<footer class="site-footer">
+  <div class="shell footer-main">
+    <a class="brand brand-footer" href="/" aria-label="Doodle Developers home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+      <span>Doodle <strong>Developers</strong></span>
+    </a>
+    <p>Engineering ideas into digital products.</p>
+    <nav aria-label="Footer navigation">
+      {links.map((link) => <a href={isHomepage ? link.home : link.route}>{link.label}</a>)}
+    </nav>
+  </div>
+  <div class="shell footer-bottom">
+    <span>© {new Date().getFullYear()} Doodle Developers</span>
+    <span>Doodle Developers — A Cloudemy Company</span>
+  </div>
+</footer>

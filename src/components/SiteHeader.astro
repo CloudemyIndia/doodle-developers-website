@@ -1,0 +1,41 @@
+---
+interface Props {
+  isHomepage?: boolean;
+}
+
+const { isHomepage = false } = Astro.props;
+const links = [
+  { label: "Products", home: "#products", route: "/products/" },
+  { label: "Services", home: "#services", route: "/services/" },
+  { label: "Process", home: "#process", route: "/process/" },
+  { label: "Work", home: "#work", route: "/work/" },
+];
+const contactHref = isHomepage ? "#contact" : "/contact/";
+---
+
+<header class="site-header">
+  <div class="header-inner shell">
+    <a class="brand" href="/" aria-label="Doodle Developers home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+      <span>Doodle <strong>Developers</strong></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {links.map((link) => <a href={isHomepage ? link.home : link.route}>{link.label}</a>)}
+    </nav>
+
+    <a class="button button-dark header-cta" href={contactHref}>
+      Contact <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+
+    <details class="mobile-nav">
+      <summary aria-label="Open navigation menu">
+        <span></span><span></span>
+      </summary>
+      <nav aria-label="Mobile navigation">
+        {links.map((link) => <a href={isHomepage ? link.home : link.route}>{link.label}</a>)}
+        <a href={contactHref}>Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>

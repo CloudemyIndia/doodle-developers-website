@@ -1,0 +1,571 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: homepage
+    label: Homepage
+    type: file
+    path: src/content/homepage/home.json
+    format: json
+    operations:
+      delete: false
+    fields:
+      - name: seo
+        type: object
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: description
+            type: text
+            required: true
+          - name: canonical
+            type: string
+            readonly: true
+            required: true
+          - name: primaryKeyword
+            label: Primary keyword
+            type: string
+            readonly: true
+            required: true
+          - name: ogTitle
+            label: Open Graph title
+            type: string
+            required: true
+          - name: ogDescription
+            label: Open Graph description
+            type: text
+            required: true
+      - name: hero
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+            required: true
+          - name: headline
+            type: string
+            required: true
+          - name: supportingCopy
+            type: text
+            required: true
+          - name: systemSummary
+            type: text
+            required: true
+          - name: systemSteps
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                type: string
+                required: true
+              - name: detail
+                type: text
+                required: true
+          - name: primaryCtaLabel
+            type: string
+            required: true
+          - name: primaryCtaHref
+            type: select
+            required: true
+            options:
+              values:
+                - "#contact"
+                - "#products"
+                - "mailto:hello@doodledevelopers.com?subject=Project%20enquiry%20%E2%80%94%20Doodle%20Developers"
+          - name: secondaryCtaLabel
+            type: string
+            required: true
+          - name: secondaryCtaHref
+            type: select
+            required: true
+            options:
+              values:
+                - "#products"
+                - "#services"
+                - "#work"
+      - name: products
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+            required: true
+          - name: title
+            type: string
+            required: true
+          - name: intro
+            type: text
+            required: true
+          - name: attribution
+            type: string
+            readonly: true
+            required: true
+          - name: items
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name} — {category}"
+            fields:
+              - name: name
+                type: string
+                required: true
+              - name: category
+                type: string
+                required: true
+              - name: summary
+                type: text
+                required: true
+              - name: status
+                type: string
+                required: true
+              - name: workflow
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                fields:
+                  - name: title
+                    type: string
+                    required: true
+                  - name: description
+                    type: text
+                    required: true
+              - name: screenshot
+                type: image
+                required: true
+              - name: screenshotAlt
+                label: Screenshot alternative text
+                type: text
+                required: true
+              - name: href
+                type: string
+                readonly: true
+                required: true
+              - name: ctaLabel
+                type: string
+                required: true
+      - name: services
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+            required: true
+          - name: title
+            type: string
+            required: true
+          - name: intro
+            type: text
+            required: true
+          - name: items
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{label} — {title}"
+            fields:
+              - name: label
+                type: string
+                required: true
+              - name: title
+                type: string
+                required: true
+              - name: description
+                type: text
+                required: true
+          - name: patternsEyebrow
+            type: string
+            required: true
+          - name: patternsTitle
+            type: string
+            required: true
+          - name: patternsIntro
+            type: text
+            required: true
+          - name: patterns
+            label: Product type fan cards
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: name
+                type: string
+                required: true
+              - name: description
+                type: text
+                required: true
+      - name: process
+        type: object
+        fields:
+          - name: deliveryEyebrow
+            type: string
+            required: true
+          - name: deliveryTitle
+            type: string
+            required: true
+          - name: deliveryIntro
+            type: text
+            required: true
+          - name: deliveryItems
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                type: string
+                required: true
+              - name: description
+                type: text
+                required: true
+      - name: approach
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+            required: true
+          - name: title
+            type: string
+            required: true
+          - name: intro
+            type: text
+            required: true
+          - name: items
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                type: string
+                required: true
+              - name: description
+                type: text
+                required: true
+      - name: work
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+            required: true
+          - name: title
+            type: string
+            required: true
+          - name: intro
+            type: text
+            required: true
+          - name: items
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name} — {context}"
+            fields:
+              - name: name
+                type: string
+                required: true
+              - name: context
+                type: string
+                required: true
+              - name: description
+                type: text
+                required: true
+              - name: screenshots
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{alt}"
+                fields:
+                  - name: src
+                    type: image
+                    required: true
+                  - name: alt
+                    label: Screenshot alternative text
+                    type: text
+                    required: true
+                  - name: width
+                    type: number
+                    required: true
+                  - name: height
+                    type: number
+                    required: true
+              - name: href
+                type: string
+                readonly: true
+                required: true
+              - name: linkLabel
+                type: string
+                required: true
+      - name: engineering
+        type: object
+        fields:
+          - name: operationsEyebrow
+            type: string
+            required: true
+          - name: operationsTitle
+            type: string
+            required: true
+          - name: operationsIntro
+            type: text
+            required: true
+          - name: operationsWorkflows
+            label: Published product workflows
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                type: string
+                required: true
+              - name: description
+                type: text
+                required: true
+              - name: progress
+                label: Illustrative readiness percentage
+                type: number
+                required: true
+              - name: status
+                label: Example readiness status
+                type: string
+                required: true
+          - name: operationsLayers
+            label: Connected software layers
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: category
+                type: string
+                required: true
+              - name: title
+                type: string
+                required: true
+              - name: description
+                type: text
+                required: true
+              - name: signal
+                label: Illustrative service signal
+                type: string
+                required: true
+              - name: coverage
+                label: Illustrative service health percentage
+                type: number
+                required: true
+          - name: operationsEvidenceNote
+            type: text
+            required: true
+          - name: operationsDashboard
+            label: Illustrative operations dashboard
+            type: object
+            fields:
+              - name: searchLabel
+                type: string
+                required: true
+              - name: sampleLabel
+                type: string
+                required: true
+              - name: periodLabel
+                type: string
+                required: true
+              - name: kpis
+                label: Summary metrics
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{label}"
+                fields:
+                  - name: label
+                    type: string
+                    required: true
+                  - name: value
+                    type: string
+                    required: true
+                  - name: trend
+                    type: string
+                    required: true
+              - name: charts
+                label: Release health chart series
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{label}"
+                fields:
+                  - name: key
+                    type: string
+                    required: true
+                  - name: label
+                    type: string
+                    required: true
+                  - name: unit
+                    type: string
+                    required: true
+                  - name: values
+                    type: number
+                    list: true
+                    required: true
+              - name: donuts
+                label: Illustrative dashboard breakdowns
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                fields:
+                  - name: title
+                    type: string
+                    required: true
+                  - name: segments
+                    type: object
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{label}"
+                    fields:
+                      - name: label
+                        type: string
+                        required: true
+                      - name: value
+                        type: number
+                        required: true
+          - name: telemetryEyebrow
+            type: string
+            required: true
+          - name: readinessEyebrow
+            type: string
+            required: true
+          - name: readinessTitle
+            type: string
+            required: true
+          - name: readinessIntro
+            type: text
+            required: true
+          - name: readinessItems
+            label: Platform readiness topics
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                type: string
+                required: true
+              - name: description
+                type: text
+                required: true
+          - name: standardsEyebrow
+            type: string
+            required: true
+          - name: practices
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                type: string
+                required: true
+              - name: description
+                type: text
+                required: true
+          - name: releaseChecks
+            label: Example release checks
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                type: string
+                required: true
+              - name: question
+                type: text
+                required: true
+          - name: referencesIntro
+            type: text
+            required: true
+          - name: references
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: name
+                type: string
+                required: true
+              - name: description
+                type: text
+                required: true
+              - name: href
+                type: string
+                readonly: true
+                required: true
+      - name: contact
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+            required: true
+          - name: title
+            type: string
+            required: true
+          - name: intro
+            type: text
+            required: true
+          - name: ctaLabel
+            type: string
+            required: true
+          - name: ctaHref
+            type: string
+            readonly: true
+            required: true
+      - name: faq
+        type: object
+        fields:
+          - name: eyebrow
+            type: string
+            required: true
+          - name: title
+            type: string
+            required: true
+          - name: items
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{question}"
+            fields:
+              - name: question
+                type: string
+                required: true
+              - name: answer
+                type: text
+                required: true
+      - name: company
+        type: object
+        fields:
+          - name: relationship
+            type: string
+            readonly: true
+            required: true
+          - name: footerDescription
+            type: text
+            required: true

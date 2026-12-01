@@ -1,0 +1,18 @@
+:root {
+  color-scheme: dark;
+  --paper: #050609;
+  --paper-deep: #080a0f;
+  --paper-raised: #10141d;
+  --ink: #f4f6fb;
+  --muted: #aeb4bf;
+  --quiet: #8f97a6;
+  --line: rgba(255, 255, 255, .085);
+  --line-strong: rgba(255, 255, 255, .13);
+  --blue: #4d8dff;
+  --blue-dark: #76a6ff;
+  --violet: #8b5cf6;
+  --cyan: #24c7f3;
+  --content-width: 1360px;
+  --sans: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --serif: "Iowan Old Style", "Baskerville", Georgia, serif;
+}

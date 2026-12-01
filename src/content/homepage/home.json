@@ -1,0 +1,499 @@
+{
+  "seo": {
+    "title": "Doodle Developers | Digital Product Engineering",
+    "description": "Digital product engineering for startups and businesses. We build AI products, SaaS platforms, mobile apps, e-commerce and custom software.",
+    "canonical": "https://doodledevelopers.com/",
+    "primaryKeyword": "digital product engineering",
+    "ogTitle": "Doodle Developers — Have an idea. We build it.",
+    "ogDescription": "Product thinking and engineering for ideas, applications and software-driven businesses."
+  },
+  "hero": {
+    "eyebrow": "Digital product engineering",
+    "headline": "Have an idea. We build it.",
+    "supportingCopy": "We turn product ideas, working designs and complex workflows into software people can use. We define the product, design its architecture and build the applications behind it.",
+    "systemSteps": [
+      {
+        "title": "Product direction",
+        "detail": "Users · workflows · constraints"
+      },
+      {
+        "title": "System design",
+        "detail": "Data · interfaces · architecture"
+      },
+      {
+        "title": "Working product",
+        "detail": "Build · release · evolution"
+      }
+    ],
+    "primaryCtaLabel": "Tell us your idea",
+    "primaryCtaHref": "#contact",
+    "secondaryCtaLabel": "See what we've built",
+    "secondaryCtaHref": "#products",
+    "systemSummary": "We agree on the product and its architecture, then build and release the workflows people need."
+  },
+  "products": {
+    "eyebrow": "Products we build and engineer",
+    "title": "Products built. Systems engineered.",
+    "intro": "FlowAd turns a business website into the starting point for a voiced video ad workflow. MedicSutra is a health discovery platform across Indian cities and medical specialties. Both demonstrate digital product engineering across distinct user journeys.",
+    "attribution": "Engineered by Doodle Developers. Operated by Cloudemy.",
+    "items": [
+      {
+        "name": "FlowAd",
+        "category": "AI product · Video advertising",
+        "summary": "FlowAd turns website context and a campaign goal into a voiced vertical video ad. Its product engineering brings the creation workflow, script and voice review, scene rendering and motion systems together.",
+        "status": "Early access",
+        "workflow": [
+          {
+            "title": "Start with a website",
+            "description": "FlowAd uses a business website as context for its offer, campaign and brand tone."
+          },
+          {
+            "title": "Shape the ad",
+            "description": "A campaign goal and template guide the script, voiceover and scene sequence."
+          },
+          {
+            "title": "Render the output",
+            "description": "Review and edit the script, then render the video with narration and music."
+          }
+        ],
+        "screenshot": "/images/flowad-live-site.webp",
+        "screenshotAlt": "FlowAd homepage showing its website-led AI video ad workflow and vertical ad output.",
+        "href": "https://flowad.doodledevelopers.com/",
+        "ctaLabel": "Explore FlowAd"
+      },
+      {
+        "name": "MedicSutra",
+        "category": "Health discovery platform · India",
+        "summary": "MedicSutra is a health discovery platform spanning multiple Indian cities and medical specialties. Its experience brings location-based search, clinic profiles and patient reviews together so people can explore care options and contact clinics directly.",
+        "status": "Live platform",
+        "workflow": [
+          {
+            "title": "Choose a specialty",
+            "description": "Explore clinics and specialists across the platform’s medical categories."
+          },
+          {
+            "title": "Search by place",
+            "description": "Find clinic information across the cities served by the platform."
+          },
+          {
+            "title": "Compare and contact",
+            "description": "Review clinic details, then call or message the clinic directly."
+          }
+        ],
+        "screenshot": "/images/medicsutra-health-discovery.webp",
+        "screenshotAlt": "MedicSutra homepage showing health discovery by specialty and city, clinic profiles, and contact options.",
+        "href": "https://medicsutra.com/",
+        "ctaLabel": "Explore MedicSutra"
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "Our capabilities",
+    "title": "From ideas to digital products.",
+    "intro": "We build AI products, SaaS platforms, mobile apps, commerce and business software around the people and workflows that use them.",
+    "items": [
+      {
+        "label": "01 / AI",
+        "title": "AI products & automation",
+        "description": "Turn a campaign, support or operations workflow into an AI-assisted product with clear inputs, review steps and useful outputs."
+      },
+      {
+        "label": "02 / SaaS",
+        "title": "SaaS & web platforms",
+        "description": "Build account-based platforms with defined roles, subscriptions, dashboards and APIs."
+      },
+      {
+        "label": "03 / MOBILE",
+        "title": "Mobile applications",
+        "description": "Connect mobile journeys to the accounts, data and services they rely on."
+      },
+      {
+        "label": "04 / COMMERCE",
+        "title": "E-commerce & marketplaces",
+        "description": "Connect product discovery, checkout, payment and order or auction workflows."
+      },
+      {
+        "label": "05 / BUSINESS",
+        "title": "Custom business software",
+        "description": "Shape CRM, ERP, POS, LMS and internal tools around the work teams need to complete."
+      },
+      {
+        "label": "06 / ENGINEERING",
+        "title": "MVP & product engineering",
+        "description": "Set the initial scope, build the core workflows and prepare the product for release."
+      }
+    ],
+    "patterns": [
+      {
+        "name": "E-commerce",
+        "description": "Catalogue, cart, payments, orders"
+      },
+      {
+        "name": "Delivery",
+        "description": "Dispatch, live tracking, ETAs"
+      },
+      {
+        "name": "Marketplace",
+        "description": "Two-sided supply and demand"
+      },
+      {
+        "name": "Fintech wallet",
+        "description": "Ledgers, identity checks, transfers"
+      },
+      {
+        "name": "Booking",
+        "description": "Scheduling and capacity"
+      },
+      {
+        "name": "SaaS dashboard",
+        "description": "Multi-tenant analytics"
+      },
+      {
+        "name": "Community",
+        "description": "Chat, voice and feeds"
+      },
+      {
+        "name": "Field operations",
+        "description": "Custom internal tools"
+      },
+      {
+        "name": "Healthcare",
+        "description": "Appointments, records, directories"
+      },
+      {
+        "name": "Learning platform",
+        "description": "Courses, live classes, progress"
+      },
+      {
+        "name": "Logistics and fleet",
+        "description": "Tracking, routing, proof"
+      },
+      {
+        "name": "AI assistant",
+        "description": "Chat, retrieval, workflows"
+      }
+    ],
+    "patternsEyebrow": "Product types",
+    "patternsTitle": "Every kind of product. One engineering standard.",
+    "patternsIntro": "From commerce to field operations, each product starts from the people and workflows it needs to support. Select a product type to see what its system needs to do."
+  },
+  "process": {
+    "deliveryEyebrow": "Product delivery",
+    "deliveryTitle": "How we work with your team.",
+    "deliveryIntro": "Before work starts, we agree on goals, scope, milestones, responsibilities and a communication rhythm. During delivery, we share decisions, demos and feedback. Before handover, we prepare release access and documentation for your team.",
+    "deliveryItems": [
+      {
+        "title": "Align",
+        "description": "Agree on the product goal, users, milestones and responsibilities."
+      },
+      {
+        "title": "Plan",
+        "description": "Set scope, delivery sequence and a communication rhythm that works for the team."
+      },
+      {
+        "title": "Review",
+        "description": "Share decisions, demos and structured feedback as the product takes shape."
+      },
+      {
+        "title": "Handover",
+        "description": "Coordinate release access, documentation and the transition to your team."
+      }
+    ]
+  },
+  "work": {
+    "eyebrow": "Selected GCC product work",
+    "title": "Digital products shaped around real operating needs.",
+    "intro": "These selected projects show different product challenges: bilingual commerce connected to staff workflows, and a mobile marketplace built around live vehicle auctions. Their full project stories remain on Cloudemy.",
+    "items": [
+      {
+        "name": "WOW Fashions",
+        "context": "Bilingual commerce · GCC",
+        "description": "Arabic and English shopping across Flutter apps and a web storefront, connected to a .NET backend and the business workflows behind customer orders.",
+        "screenshots": [
+          {
+            "src": "/images/wow-fashions-mobile-screen.webp",
+            "alt": "WOW Fashions mobile storefront in English, showing fabric browsing and shopping navigation.",
+            "width": 640,
+            "height": 1387
+          },
+          {
+            "src": "/images/wow-fashions-arabic-screen.webp",
+            "alt": "WOW Fashions mobile onboarding screen with Arabic and English fashion content.",
+            "width": 640,
+            "height": 1390
+          }
+        ],
+        "href": "https://cloudemy.in/portfolio/wow-fashions/",
+        "linkLabel": "Read the Cloudemy project story"
+      },
+      {
+        "name": "SazCars",
+        "context": "Vehicle marketplace · UAE and Saudi Arabia",
+        "description": "A cross-platform vehicle auction product connecting listings and live bidding through Flutter, a .NET backend and Firebase Realtime Database.",
+        "screenshots": [
+          {
+            "src": "/images/sazcars-auction-buying-screen.jpg",
+            "alt": "SazCars auction buying screen with vehicle bids, invoice amounts and auction status.",
+            "width": 720,
+            "height": 1561
+          },
+          {
+            "src": "/images/sazcars-auction-selling-screen.jpg",
+            "alt": "SazCars auction selling screen showing listed vehicles and sale status.",
+            "width": 720,
+            "height": 1561
+          }
+        ],
+        "href": "https://cloudemy.in/portfolio/sazcars/",
+        "linkLabel": "Read the Cloudemy project story"
+      }
+    ]
+  },
+  "engineering": {
+    "operationsEyebrow": "SazCars · Example operations dashboard",
+    "operationsTitle": "Operate with the same rigour we build with.",
+    "operationsIntro": "An operations view can connect release cadence, reliability and system readiness. This SazCars dashboard uses sample data to show how its Flutter app, .NET backend and Firebase Realtime Database could be tracked together.",
+    "operationsWorkflows": [
+      {
+        "title": "Vehicle discovery",
+        "description": "Browse listings and find auctions to follow.",
+        "progress": 100,
+        "status": "Ready"
+      },
+      {
+        "title": "Vehicle details",
+        "description": "Review specifications and auction information before taking action.",
+        "progress": 92,
+        "status": "Ready"
+      },
+      {
+        "title": "Auction participation",
+        "description": "Follow and participate in vehicle auctions from the mobile app.",
+        "progress": 84,
+        "status": "In review"
+      }
+    ],
+    "operationsLayers": [
+      {
+        "category": "Mobile clients",
+        "title": "Flutter",
+        "description": "One application experience across iOS and Android.",
+        "signal": "126 ms",
+        "coverage": 92
+      },
+      {
+        "category": "Backend",
+        "title": ".NET",
+        "description": "APIs and business records behind the mobile experience.",
+        "signal": "99.9%",
+        "coverage": 87
+      },
+      {
+        "category": "Realtime data",
+        "title": "Firebase Realtime Database",
+        "description": "Realtime data layer connected to the mobile application.",
+        "signal": "84 ms",
+        "coverage": 95
+      }
+    ],
+    "operationsEvidenceNote": "All charts, service signals and readiness values below are illustrative sample data, not SazCars production telemetry.",
+    "operationsDashboard": {
+      "searchLabel": "SazCars · systems and release overview",
+      "sampleLabel": "Illustrative sample data",
+      "periodLabel": "Last 30 days · sample",
+      "kpis": [
+        {
+          "label": "Deployments per week",
+          "value": "24",
+          "trend": "12% up"
+        },
+        {
+          "label": "Change failure rate",
+          "value": "2.4%",
+          "trend": "0.6 pts down"
+        }
+      ],
+      "charts": [
+        {
+          "key": "deployments",
+          "label": "Deployments",
+          "unit": "deploys / week",
+          "values": [18, 26, 12, 30, 8, 22, 34, 16, 28, 10, 24, 32, 14, 26, 20]
+        },
+        {
+          "key": "latency",
+          "label": "Latency",
+          "unit": "ms p95",
+          "values": [88, 92, 85, 79, 84, 90, 76, 82, 80, 74, 78, 72, 76, 70, 68]
+        },
+        {
+          "key": "errors",
+          "label": "Errors",
+          "unit": "errors per 10k",
+          "values": [9, 7, 11, 6, 8, 5, 6, 4, 5, 4, 3, 4, 3, 2, 2]
+        }
+      ],
+      "donuts": [
+        {
+          "title": "Traffic by platform",
+          "segments": [
+            { "label": "Android", "value": 54 },
+            { "label": "iOS", "value": 46 }
+          ]
+        },
+        {
+          "title": "Error budget",
+          "segments": [
+            { "label": "Remaining", "value": 82 },
+            { "label": "Consumed", "value": 18 }
+          ]
+        }
+      ]
+    },
+    "telemetryEyebrow": "Release readiness",
+    "standardsEyebrow": "Engineering standards",
+    "practices": [
+      {
+        "title": "Product and system architecture",
+        "description": "Map core workflows, data ownership, roles and system boundaries before those decisions spread through the codebase."
+      },
+      {
+        "title": "Application security",
+        "description": "Review identity, permissions, sensitive data, dependencies and failure paths as part of the design and implementation."
+      },
+      {
+        "title": "Verification and release",
+        "description": "Check critical business flows, integrations and access rules as the product moves toward release."
+      },
+      {
+        "title": "Operational readiness",
+        "description": "Plan observability, recovery paths and release ownership around the product’s production context."
+      },
+      {
+        "title": "Data handling",
+        "description": "Define access, retention and data flows against the product requirements and jurisdictions in scope."
+      }
+    ],
+    "referencesIntro": "International engineering references can help turn broad security goals into requirements teams can design and verify. Their use depends on the product and its risk profile.",
+    "references": [
+      {
+        "name": "NIST SSDF",
+        "description": "Secure software development practices across the software lifecycle.",
+        "href": "https://csrc.nist.gov/pubs/sp/800/218/final"
+      },
+      {
+        "name": "OWASP ASVS",
+        "description": "Verification requirements for web application security.",
+        "href": "https://asvs.owasp.org/"
+      },
+      {
+        "name": "OWASP MASVS",
+        "description": "Security verification guidance for mobile applications.",
+        "href": "https://mas.owasp.org/MASVS/"
+      }
+    ],
+    "releaseChecks": [
+      {
+        "title": "Access and permissions",
+        "question": "Can each role perform only its intended actions?"
+      },
+      {
+        "title": "Core workflows",
+        "question": "Can users complete the important tasks from start to finish?"
+      },
+      {
+        "title": "Integrations and failures",
+        "question": "What does the product do when a connected service times out or returns an error?"
+      },
+      {
+        "title": "Deployment and recovery",
+        "question": "Are release, rollback and recovery steps clear to the people responsible?"
+      },
+      {
+        "title": "Monitoring and response",
+        "question": "Can the team see a problem and identify who handles it?"
+      }
+    ],
+    "readinessEyebrow": "Platform readiness",
+    "readinessTitle": "Build for the way the product will run.",
+    "readinessIntro": "We design around identity, data, integrations, verification and operations so teams can run the product with clear responsibilities.",
+    "readinessItems": [
+      {
+        "title": "Identity & access",
+        "description": "Set account boundaries, user roles, permissions and authentication behavior."
+      },
+      {
+        "title": "Data & integrations",
+        "description": "Define where records live, what systems exchange them and how failures are handled."
+      },
+      {
+        "title": "Workflow verification",
+        "description": "Test core user journeys, access rules and recovery from failed actions."
+      },
+      {
+        "title": "Release & operations",
+        "description": "Plan deployment, monitoring, recovery and operational ownership."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Start a conversation",
+    "title": "Have an idea? Let’s shape the next step.",
+    "intro": "Tell us what you want to build, the workflow you want to improve, or where your current product needs to go next.",
+    "ctaLabel": "Tell us your idea",
+    "ctaHref": "mailto:hello@doodledevelopers.com?subject=Project%20enquiry%20%E2%80%94%20Doodle%20Developers"
+  },
+  "approach": {
+    "eyebrow": "Product lifecycle",
+    "title": "From product idea to working software.",
+    "intro": "We carry a product through discovery, definition, engineering, release and the next round of improvement.",
+    "items": [
+      {
+        "title": "Discover",
+        "description": "Understand the users, business context, core workflow and constraints."
+      },
+      {
+        "title": "Define",
+        "description": "Agree on priorities, scope, system boundaries and a practical delivery plan."
+      },
+      {
+        "title": "Design & build",
+        "description": "Shape the product experience, engineer the system and connect the required services."
+      },
+      {
+        "title": "Verify & release",
+        "description": "Test key journeys, access and integrations, then prepare deployment and handover."
+      },
+      {
+        "title": "Improve",
+        "description": "Use product feedback and operational needs to plan the next improvements."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Before we begin",
+    "title": "Questions about product engineering.",
+    "items": [
+      {
+        "question": "Can we start with an idea rather than a specification?",
+        "answer": "Yes. Bring the user, business problem or workflow you want to improve. Discovery and definition shape the product scope and technical direction before implementation."
+      },
+      {
+        "question": "Can you work from an existing design or MVP?",
+        "answer": "Yes. We can assess a design, an early product or an existing application, then identify the engineering work needed for the next release."
+      },
+      {
+        "question": "What types of digital products do you build?",
+        "answer": "Our work spans AI products, SaaS platforms, mobile and web applications, e-commerce and custom software. The right scope depends on the users and workflow."
+      },
+      {
+        "question": "What happens after the first release?",
+        "answer": "The product can continue through operational handover, iteration and further engineering. The ongoing scope is defined around the product and team."
+      }
+    ]
+  },
+  "company": {
+    "relationship": "Doodle Developers — A Cloudemy Company",
+    "footerDescription": "We define product scope, design its technical structure and build the software your team needs."
+  }
+}

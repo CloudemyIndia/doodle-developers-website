@@ -1,0 +1,83 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/styles/global.css"
+        ],
+        "createdAt": "2026-11-04T10:39:36.354Z",
+        "reason": "Both user-provided docs/design-ref/index.html and index2.html use gradient hero emphasis; the supplied visual direction calls for its violet-to-blue accent."
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "docs/design-ref/Doodle Developers _ Product engineering for startups and MVPs (3).html"
+        ],
+        "createdAt": "2026-11-04T12:05:45.212Z",
+        "reason": "This reference intentionally clips the product-card orbit and hero artwork at section edges, and clips decorative dashboard lighting within its frame; those positioned layers are meant to stay inside their visual masks."
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "docs/design-ref/Doodle Developers _ Product engineering for startups and MVPs (3).html"
+        ],
+        "createdAt": "2026-11-04T12:12:06.219Z",
+        "reason": "User requested the footer Doodle wordmark gradient fade shown in the supplied reference; it is intentional brand artwork, not body copy or a heading treatment."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "docs/design-ref/Doodle Developers _ Product engineering for startups and MVPs (3).html"
+        ],
+        "createdAt": "2026-11-04T12:56:39.956Z",
+        "reason": "The newly added sections deliberately retain the warm, localized icon and center-mark lighting shown in the user-provided design reference."
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "docs/design-ref/Doodle Developers _ Product engineering for startups and MVPs (3).html"
+        ],
+        "createdAt": "2026-11-04T12:56:45.828Z",
+        "reason": "The stacked icon tile is explicitly part of the foundation-card design the user asked to migrate from index2.html."
+      },
+      {
+        "rule": "extreme-negative-tracking",
+        "value": "*",
+        "files": [
+          "docs/design-ref/Doodle Developers _ Product engineering for startups and MVPs (3).html"
+        ],
+        "createdAt": "2026-11-04T12:56:58.192Z",
+        "reason": "The compact display heading tracking follows the source section the user asked to migrate from index2.html; keep its visual hierarchy intact."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-11-04T13:22:41.047Z",
+        "reason": "The locked HTML reference specifies Geist Mono for its technical labels; preserve exact design fidelity during the Astro port."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-11-04T13:22:41.061Z",
+        "reason": "The locked HTML reference specifies Geist for its typography; preserve exact design fidelity during the Astro port."
+      },
+      {
+        "rule": "layout-transition",
+        "value": "*",
+        "files": [
+          "src/styles/global.css"
+        ],
+        "createdAt": "2026-11-04T13:22:41.075Z",
+        "reason": "The locked HTML reference animates the telemetry progress bar width; preserve this interaction unchanged in the direct Astro port."
+      }
+    ]
+  }
+}
