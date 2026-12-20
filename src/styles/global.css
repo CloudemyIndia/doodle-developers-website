@@ -3996,8 +3996,10 @@ nav.top [aria-current="page"] { color: var(--tx); }
 .lead-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 .lead-submit button { font-family: inherit; cursor: pointer; min-height: 44px; }
 .lead-submit small, .lead-email { color: var(--mu); font-size: 12px; }
+.lead-submit small a { color: var(--tx); text-decoration: underline; text-underline-offset: 2px; }
+.lead-status { margin: 14px 0 0; color: var(--tx); font-size: 14px; line-height: 1.6; }
 .lead-email { display: inline-block; margin-top: 12px; text-decoration: underline; }
-.lead-form :focus-visible, .lead-email:focus-visible { outline: 2px solid var(--amb); outline-offset: 3px; }
+.lead-form :focus-visible, .lead-email:focus-visible, .lead-status:focus-visible { outline: 2px solid var(--amb); outline-offset: 3px; }
 @media (max-width: 850px) { .end-card-with-form { flex-direction: column; } .end-card-with-form :is(.end-copy,doodle-lead-form) { flex: auto; width: 100%; } }
 @media (max-width: 460px) { .lead-fields { grid-template-columns: 1fr; } }
 @media (max-width: 900px) {

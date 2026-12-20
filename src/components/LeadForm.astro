@@ -20,33 +20,71 @@ const { emailHref } = Astro.props;
     </label>
     <label>Project brief<textarea name="brief" rows="4" maxlength="1000" placeholder="Tell us who it’s for, what it needs to do and where you are today." required></textarea></label>
     <div class="lead-submit">
-      <button class="btn p" type="submit">Open email draft <span aria-hidden="true">↗</span></button>
-      <small>Review and send the brief in your email app.</small>
+      <button class="btn p" type="submit">Send project brief <span aria-hidden="true">↗</span></button>
+      <small>We’ll reply by email. Or <a href={emailHref}>email us directly</a>.</small>
     </div>
   </form>
+  <p class="lead-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
   <a class="lead-email" href={emailHref}>Email hello@doodledevelopers.com</a>
 </doodle-lead-form>
 <script>
   class DoodleLeadForm extends HTMLElement {
     connectedCallback() {
-      const form = this.querySelector("form");
+      const form = this.querySelector<HTMLFormElement>("form");
       const href = this.dataset.emailHref;
-      if (!form || !href) return;
+      const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const status = this.querySelector<HTMLParagraphElement>('[role="status"]');
+      if (!form || !href || !button || !status) return;
       form.hidden = false;
-      form.addEventListener("submit", (event) => {
+      let submitting = false;
+      form.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (submitting || !form.reportValidity()) return;
         const fields = new FormData(form);
-        const subject = `Project enquiry: ${fields.get("type")}`;
-        const phone = String(fields.get("phone") ?? "").trim();
-        const body = [
-          `Name: ${fields.get("name")}`,
-          `Work email: ${fields.get("email")}`,
-          ...(phone ? [`Contact number: ${phone}`] : []),
-          `Project type: ${fields.get("type")}`,
-          "",
-          String(fields.get("brief")),
-        ].join("\r\n");
-        window.location.href = `${href.split("?")[0]}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const value = (name: string) => String(fields.get(name) ?? "").trim();
+        const payload = {
+          name: value("name"),
+          phone: value("phone"),
+          email: value("email"),
+          service: value("type"),
+          budget: "",
+          message: value("brief"),
+          source: "Doodle Developers Website",
+          type: "service",
+        };
+
+        submitting = true;
+        button.disabled = true;
+        button.textContent = "Sending…";
+        form.setAttribute("aria-busy", "true");
+        status.hidden = true;
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 20000);
+        try {
+          const response = await fetch("https://createcourselead-kfstw577ya-uc.a.run.app", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: controller.signal,
+          });
+          if (!response.ok) throw new Error("Request failed");
+          form.hidden = true;
+          status.textContent = "Thanks. Your project brief has been sent, and we’ll be in touch by email.";
+          status.hidden = false;
+          status.focus();
+        } catch {
+          status.textContent = controller.signal.aborted
+            ? "We couldn’t confirm your submission. Your details are still here. Please try again or email hello@doodledevelopers.com."
+            : "Your brief could not be sent. Your details are still here. Please try again or email hello@doodledevelopers.com.";
+          status.hidden = false;
+          status.focus();
+        } finally {
+          clearTimeout(timeout);
+          submitting = false;
+          button.disabled = false;
+          button.innerHTML = 'Send project brief <span aria-hidden="true">↗</span>';
+          form.removeAttribute("aria-busy");
+        }
       });
     }
   }
