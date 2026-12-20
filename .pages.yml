@@ -568,3 +568,156 @@ content:
           - name: footerDescription
             type: text
             required: true
+  - name: services
+    label: Services
+    type: file
+    path: src/content/services/index.json
+    format: json
+    operations:
+      delete: false
+    fields:
+      - name: seo
+        type: object
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: description
+            type: text
+            required: true
+      - name: hero
+        type: object
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: intro
+            type: text
+            required: true
+          - name: cta
+            type: string
+            required: true
+          - name: secondary
+            type: string
+            required: true
+      - name: offers
+        type: object
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: intro
+            type: text
+            required: true
+          - name: items
+            type: object
+            list: true
+            fields:
+              - name: id
+                type: string
+                readonly: true
+                required: true
+              - name: title
+                type: string
+                required: true
+              - name: description
+                type: text
+                required: true
+              - name: surface
+                type: string
+                required: true
+              - name: capabilities
+                type: string
+                list: true
+                required: true
+              - name: decision
+                type: string
+                required: true
+              - name: decisionDetail
+                type: text
+                required: true
+              - name: visual
+                type: string
+                readonly: true
+                required: true
+              - name: diagramLabel
+                type: string
+                required: true
+      - name: starting
+        type: object
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: intro
+            type: text
+            required: true
+          - name: items
+            type: object
+            list: true
+            fields:
+              - name: title
+                type: string
+                required: true
+              - name: description
+                type: text
+                required: true
+      - name: engineering
+        type: object
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: intro
+            type: text
+            required: true
+          - name: items
+            type: object
+            list: true
+            fields:
+              - name: title
+                type: string
+                required: true
+              - name: description
+                type: text
+                required: true
+      - name: proof
+        type: object
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: description
+            type: text
+            required: true
+          - name: link
+            type: string
+            required: true
+      - name: faq
+        type: object
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: items
+            type: object
+            list: true
+            fields:
+              - name: title
+                type: string
+                required: true
+              - name: description
+                type: text
+                required: true
+      - name: cta
+        type: object
+        fields:
+          - name: title
+            type: string
+            required: true
+          - name: description
+            type: text
+            required: true
+          - name: label
+            type: string
+            required: true

@@ -1,6 +1,10 @@
 ---
 import { getEntry } from "astro:content";
 import OrderJourney from "../components/OrderJourney.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import LeadForm from "../components/LeadForm.astro";
+import HomeHeroArt from "../components/HomeHeroArt.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
 async function loadHomepage() {
@@ -60,142 +64,11 @@ const structuredData = {
   <a class="skip-link" href="#main-content">Skip to content</a>
 <i id="pb"></i>
     <div id="cur"></div>
-    <nav class="top" aria-label="Primary">
-      <b style="display: flex; align-items: center; gap: 10px"
-        ><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-          <circle cx="13" cy="13" r="13" fill="#f4efe9" />
-          <path
-            d="M8 7h5a6 6 0 010 12H8V7z"
-            fill="none"
-            stroke="#000"
-            stroke-width="2.2"
-          /></svg
-        >Doodle Developers</b
-      >
-      <div class="l">
-        <a href="#products">Products</a><a href="#capabilities">Capabilities</a
-        ><a href="#lifecycle">Process</a><a href="#proof">Selected work</a>
-      </div>
-      <a class="btn p" href={page.hero.primaryCtaHref}
-        >{page.hero.primaryCtaLabel}<svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 17 17 7M8 7h9v9" /></svg
-      ></a>
-    </nav>
+    <SiteHeader isHomepage ctaHref={page.hero.primaryCtaHref} ctaLabel={page.hero.primaryCtaLabel} />
 
     <main id="main-content">
       <div class="hero" id="top">
-        <svg class="art" viewBox="0 0 760 700" aria-hidden="true">
-          <defs>
-            <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#f7b07a" />
-              <stop offset=".45" stop-color="#e8854a" />
-              <stop offset="1" stop-color="#9a3d1f" />
-            </linearGradient>
-            <linearGradient id="cg2" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#c8683a" />
-              <stop offset="1" stop-color="#4e1d0e" />
-            </linearGradient>
-            <radialGradient id="sp" cx=".35" cy=".3" r=".8">
-              <stop offset="0" stop-color="#f7b07a" />
-              <stop offset="1" stop-color="#a0431f" />
-            </radialGradient>
-            <pattern
-              id="ht"
-              width="10"
-              height="10"
-              patternUnits="userSpaceOnUse"
-              patternTransform="rotate(52)"
-            >
-              <line
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="10"
-                stroke="#fff"
-                stroke-opacity=".55"
-              />
-            </pattern>
-          </defs>
-          <polygon points="540,60 760,0 760,340 690,270" fill="url(#ht)" />
-          <g class="f" stroke-linecap="round" fill="none">
-            <g class="sw" style="--i: 0">
-              <g class="sl">
-                <path
-                  stroke="url(#cg2)"
-                  d="M166 490L316 350"
-                  stroke-width="100"
-                />
-                <path
-                  stroke="url(#cg)"
-                  d="M150 470L300 330"
-                  stroke-width="100"
-                />
-              </g>
-            </g>
-            <g class="sw" style="--i: 1">
-              <g class="sl">
-                <path
-                  stroke="url(#cg2)"
-                  d="M266 580L446 310"
-                  stroke-width="104"
-                />
-                <path
-                  stroke="url(#cg)"
-                  d="M250 560L430 290"
-                  stroke-width="104"
-                />
-              </g>
-            </g>
-            <g class="sw" style="--i: 2">
-              <g class="sl">
-                <path
-                  stroke="url(#cg2)"
-                  d="M386 650L606 250"
-                  stroke-width="108"
-                />
-                <path
-                  stroke="url(#cg)"
-                  d="M370 630L590 230"
-                  stroke-width="108"
-                />
-              </g>
-            </g>
-            <g class="sw" style="--i: 3">
-              <g class="sl">
-                <path
-                  stroke="url(#cg2)"
-                  d="M536 710L776 160"
-                  stroke-width="112"
-                />
-                <path
-                  stroke="url(#cg)"
-                  d="M520 690L760 140"
-                  stroke-width="112"
-                />
-              </g>
-            </g>
-          </g>
-          <g class="f f2">
-            <circle cx="430" cy="110" r="30" fill="url(#sp)" />
-            <circle cx="360" cy="170" r="20" fill="url(#sp)" />
-            <circle
-              cx="110"
-              cy="610"
-              r="30"
-              fill="none"
-              stroke="url(#cg)"
-              stroke-width="22"
-              stroke-dasharray="150 40"
-              stroke-linecap="round"
-            />
-          </g>
-          <circle class="tw" cx="90" cy="90" r="2.5" fill="#fff" />
-          <circle class="tw" cx="300" cy="40" r="2" fill="#fff" />
-          <circle class="tw" cx="520" cy="150" r="2.5" fill="#fff" />
-          <circle class="tw" cx="640" cy="90" r="2" fill="#fff" />
-          <circle class="tw" cx="60" cy="380" r="2" fill="#fff" />
-          <circle class="tw" cx="720" cy="620" r="2.5" fill="#fff" />
-        </svg>
+        <HomeHeroArt />
         <div class="wrap">
           <h1>
             <span>{page.hero.headline.split(". ")[0]}.</span
@@ -487,78 +360,19 @@ const structuredData = {
       </section>
       <section id="contact" class="end">
         <div class="wrap">
-          <div class="end-card">
+          <div class="end-card end-card-with-form">
             <div class="end-copy">
               <p class="end-eyebrow"><span aria-hidden="true"></span>{page.contact.eyebrow}</p>
               <h2>{page.contact.title}</h2>
               <p class="end-intro">{page.contact.intro}</p>
             </div>
-            <a class="end-cta" id="go2" href={page.contact.ctaHref}>
-              <span>{page.contact.ctaLabel}</span>
-              <span class="end-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
-            </a>
+            <LeadForm emailHref={page.contact.ctaHref} />
           </div>
         </div>
       </section>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <div class="fg">
-          <div class="fb">
-            <b class="fl"
-              ><svg
-                width="26"
-                height="26"
-                viewBox="0 0 26 26"
-                aria-hidden="true"
-              >
-                <circle cx="13" cy="13" r="13" fill="#f4efe9" />
-                <path
-                  d="M8 7h5a6 6 0 010 12H8V7z"
-                  fill="none"
-                  stroke="#000"
-                  stroke-width="2.2"
-                /></svg
-              >Doodle Developers</b
-            >
-            <p>
-              {page.company.footerDescription}
-            </p>
-            <a class="btn p" href="mailto:hello@doodledevelopers.com"
-              >hello@doodledevelopers.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a
-            >
-          </div>
-          <nav aria-label="Build">
-            <h5>Build</h5>
-            <a href="#products">MVP development</a
-            ><a href="#capabilities">Mobile applications</a
-            ><a href="#capabilities">SaaS platforms</a
-            ><a href="#capabilities">Commerce and marketplaces</a
-            ><a href="#capabilities">AI-enabled products</a>
-          </nav>
-          <nav aria-label="Engineering">
-            <h5>Engineering</h5>
-            <a href="#architecture">Reference architecture</a
-            ><a href="#standards">Standards and compliance</a
-            ><a href="#delivery">Delivery model</a
-            ><a href="#telemetry">Order journey</a><a href="#faq">FAQ</a>
-          </nav>
-          <nav aria-label="Company">
-            <h5>Company</h5>
-            <span>Cloudemy Digital Technologies Pvt. Ltd.</span
-            ><span>Lucknow, India</span><span>CIN U72900UP2019PTC113696</span
-            ><a href="#">Privacy policy</a><a href="#">Terms of engagement</a>
-          </nav>
-        </div>
-        <div class="fw" aria-hidden="true">Doodle Developers</div>
-        <div class="fz">
-          <span>Engineered by Doodle Developers. Operated by Cloudemy.</span
-          ><span>© 2026 Doodle Developers. All rights reserved.</span
-          ><a href="#top">Back to top</a>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter isHomepage />
 
 
     <script type="application/json" id="workflow-patterns-data" set:html={workflowPatternsJson}></script>

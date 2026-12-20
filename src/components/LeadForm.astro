@@ -1,0 +1,54 @@
+---
+const { emailHref } = Astro.props;
+---
+<doodle-lead-form data-email-href={emailHref}>
+  <form class="lead-form" aria-label="Project brief" hidden>
+    <div class="lead-fields">
+      <label>Name<input name="name" autocomplete="name" maxlength="100" required /></label>
+      <label>Work email<input name="email" type="email" autocomplete="email" maxlength="160" required /></label>
+    </div>
+    <label>Contact number <small>Optional · include country code</small>
+      <input name="phone" type="tel" autocomplete="tel" maxlength="35" placeholder="+91 98765 43210" pattern="\+[0-9][0-9 \(\).\-]{5,32}[0-9]" title="Include the country code, for example +91 98765 43210." />
+    </label>
+    <label>What are you building?
+      <select name="type" required>
+        <option value="">Select a project type</option>
+        <option>MVP or new product</option><option>SaaS or web application</option>
+        <option>Mobile app</option><option>AI product</option><option>E-commerce</option>
+        <option>Custom business software</option><option>Something else</option>
+      </select>
+    </label>
+    <label>Project brief<textarea name="brief" rows="4" maxlength="1000" placeholder="Tell us who it’s for, what it needs to do and where you are today." required></textarea></label>
+    <div class="lead-submit">
+      <button class="btn p" type="submit">Open email draft <span aria-hidden="true">↗</span></button>
+      <small>Review and send the brief in your email app.</small>
+    </div>
+  </form>
+  <a class="lead-email" href={emailHref}>Email hello@doodledevelopers.com</a>
+</doodle-lead-form>
+<script>
+  class DoodleLeadForm extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector("form");
+      const href = this.dataset.emailHref;
+      if (!form || !href) return;
+      form.hidden = false;
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const fields = new FormData(form);
+        const subject = `Project enquiry: ${fields.get("type")}`;
+        const phone = String(fields.get("phone") ?? "").trim();
+        const body = [
+          `Name: ${fields.get("name")}`,
+          `Work email: ${fields.get("email")}`,
+          ...(phone ? [`Contact number: ${phone}`] : []),
+          `Project type: ${fields.get("type")}`,
+          "",
+          String(fields.get("brief")),
+        ].join("\r\n");
+        window.location.href = `${href.split("?")[0]}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+    }
+  }
+  customElements.define("doodle-lead-form", DoodleLeadForm);
+</script>

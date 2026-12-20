@@ -1,0 +1,56 @@
+---
+interface Props {
+  visual: "mvp" | "saas" | "mobile" | "ai" | "commerce" | "custom";
+  label: string;
+}
+
+const { visual, label } = Astro.props;
+---
+<figure class={`service-diagram service-diagram-${visual}`} aria-label={label} data-diagram>
+  <div class="diagram-topline"><span class="mono">SYSTEM TRACE</span><span class="diagram-live"><i></i> MODEL VIEW</span></div>
+  {visual === "mvp" && <div class="diagram-flow diagram-mvp" aria-hidden="true">
+    <div class="diagram-node"><small>INPUT</small><b>User task</b></div>
+    <span class="diagram-connector"></span>
+    <div class="diagram-gate"><small>BOUNDARY</small><b>Must work</b><span>Exceptions named</span></div>
+    <span class="diagram-connector"></span>
+    <div class="diagram-node diagram-node-accent"><small>RELEASE</small><b>Useful path</b></div>
+    <span class="diagram-branch"><i></i><small>Later evidence</small></span>
+  </div>}
+  {visual === "saas" && <div class="diagram-layers" aria-hidden="true">
+    <div class="diagram-layer"><small>IDENTITY</small><b>Organisation · member</b></div>
+    <div class="diagram-layer"><small>POLICY</small><b>Role · permitted action</b></div>
+    <div class="diagram-layer diagram-layer-accent"><small>DOMAIN</small><b>Product records</b></div>
+    <div class="diagram-layer"><small>DATA</small><b>Tenant boundary</b></div>
+    <span class="layer-wire"></span>
+  </div>}
+  {visual === "mobile" && <div class="diagram-mobile" aria-hidden="true">
+    <div class="phone-outline"><span class="phone-speaker"></span><small>DEVICE</small><b>Pending action</b><span class="phone-state">Saved locally</span></div>
+    <div class="sync-track"><span class="sync-line"></span><i class="sync-packet"></i><small>RECONCILE</small></div>
+    <div class="diagram-node diagram-node-server"><small>SERVER</small><b>Canonical state</b><span>Deduplicate · confirm</span></div>
+  </div>}
+  {visual === "ai" && <div class="diagram-ai" aria-hidden="true">
+    <div class="diagram-node"><small>INPUT</small><b>Product context</b></div>
+    <span class="diagram-connector"></span>
+    <div class="ai-core"><i></i><i></i><i></i><small>MODEL</small></div>
+    <span class="diagram-connector"></span>
+    <div class="diagram-gate"><small>CHECK</small><b>Rules + review</b></div>
+    <div class="ai-fallback"><span></span>Fallback path</div>
+  </div>}
+  {visual === "commerce" && <div class="diagram-commerce" aria-hidden="true">
+    <div class="commerce-event"><small>01 / CUSTOMER</small><b>Checkout</b></div>
+    <span class="diagram-connector"></span>
+    <div class="commerce-event"><small>02 / PAYMENT</small><b>Confirmed</b></div>
+    <span class="diagram-connector"></span>
+    <div class="commerce-event commerce-event-current"><small>03 / DOMAIN</small><b>Order accepted</b></div>
+    <span class="diagram-connector"></span>
+    <div class="commerce-event"><small>04 / OPERATIONS</small><b>Fulfilment</b></div>
+    <div class="event-note">same event → one transition</div>
+  </div>}
+  {visual === "custom" && <div class="diagram-custom" aria-hidden="true">
+    <div class="custom-sources"><span>CRM</span><span>Finance</span><span>Inventory</span></div>
+    <div class="custom-bus"><i></i><i></i><i></i><small>DEFINED CONTRACTS</small></div>
+    <div class="custom-core"><small>WORKFLOW</small><b>Shared record</b></div>
+    <div class="custom-log"><span></span><b>Audit trail</b></div>
+  </div>}
+  <figcaption>{label}</figcaption>
+</figure>

@@ -1,15 +1,11 @@
 import { readFile } from "node:fs/promises";
 import { parse } from "yaml";
 
-const contentPath = new URL("../src/content/homepage/home.json", import.meta.url);
-const cmsPath = new URL("../.pages.yml", import.meta.url);
-const content = JSON.parse(await readFile(contentPath, "utf8"));
-const cms = parse(await readFile(cmsPath, "utf8"));
-const homepage = cms.content?.find((entry) => entry.name === "homepage");
-
-if (!homepage?.fields) {
-  throw new Error(".pages.yml must define structured fields for the homepage file.");
-}
+const cms = parse(await readFile(new URL("../.pages.yml", import.meta.url), "utf8"));
+const pages = {
+  homepage: "../src/content/homepage/home.json",
+  services: "../src/content/services/index.json",
+};
 
 function fieldMap(fields) {
   return new Map(fields.map((field) => [field.name, field]));
@@ -46,5 +42,10 @@ function verifyObject(value, fields, path) {
   }
 }
 
-verifyObject(content, homepage.fields, "homepage");
-console.log("CMS field map matches every homepage content key.");
+for (const [name, path] of Object.entries(pages)) {
+  const fields = cms.content?.find((entry) => entry.name === name)?.fields;
+  if (!fields) throw new Error(`.pages.yml must define fields for ${name}.`);
+  const content = JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
+  verifyObject(content, fields, name);
+  console.log(`CMS field map matches every ${name} content key.`);
+}

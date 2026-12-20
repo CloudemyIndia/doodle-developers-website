@@ -1,31 +1,64 @@
 ---
-interface Props {
-  isHomepage?: boolean;
-}
-
+import homepage from "../content/homepage/home.json";
 const { isHomepage = false } = Astro.props;
-const links = [
-  { label: "Products", home: "#products", route: "/products/" },
-  { label: "Services", home: "#services", route: "/services/" },
-  { label: "Process", home: "#process", route: "/process/" },
-  { label: "Work", home: "#work", route: "/work/" },
-  { label: "Contact", home: "#contact", route: "/contact/" },
-];
+const home = isHomepage ? "" : "/";
+const description = homepage.company.footerDescription;
 ---
 
-<footer class="site-footer">
-  <div class="shell footer-main">
-    <a class="brand brand-footer" href="/" aria-label="Doodle Developers home">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
-      <span>Doodle <strong>Developers</strong></span>
-    </a>
-    <p>Engineering ideas into digital products.</p>
-    <nav aria-label="Footer navigation">
-      {links.map((link) => <a href={isHomepage ? link.home : link.route}>{link.label}</a>)}
-    </nav>
-  </div>
-  <div class="shell footer-bottom">
-    <span>© {new Date().getFullYear()} Doodle Developers</span>
-    <span>Doodle Developers — A Cloudemy Company</span>
-  </div>
-</footer>
+<footer>
+      <div class="wrap">
+        <div class="fg">
+          <div class="fb">
+            <b class="fl"
+              ><svg
+                width="26"
+                height="26"
+                viewBox="0 0 26 26"
+                aria-hidden="true"
+              >
+                <circle cx="13" cy="13" r="13" fill="#f4efe9" />
+                <path
+                  d="M8 7h5a6 6 0 010 12H8V7z"
+                  fill="none"
+                  stroke="#000"
+                  stroke-width="2.2"
+                /></svg
+              >Doodle Developers</b
+            >
+            <p>
+              {description}
+            </p>
+            <a class="btn p" href="mailto:hello@doodledevelopers.com"
+              >hello@doodledevelopers.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a
+            >
+          </div>
+          <nav aria-label="Build">
+            <h5>Build</h5>
+            <a href="/services/#mvp">MVP development</a
+            ><a href="/services/#mobile">Mobile applications</a
+            ><a href="/services/#saas">SaaS platforms</a
+            ><a href="/services/#commerce">Commerce and marketplaces</a
+            ><a href="/services/#ai">AI-enabled products</a>
+          </nav>
+          <nav aria-label="Engineering">
+            <h5>Engineering</h5>
+            <a href={home + "#architecture"}>Reference architecture</a
+            ><a href={home + "#standards"}>Standards and compliance</a
+            ><a href={home + "#delivery"}>Delivery model</a
+            ><a href={home + "#telemetry"}>Order journey</a><a href={home + "#faq"}>FAQ</a>
+          </nav>
+          <nav aria-label="Company">
+            <h5>Company</h5>
+            <span>Cloudemy Digital Technologies Pvt. Ltd.</span
+            ><span>Lucknow, India</span><span>CIN U72900UP2019PTC113696</span
+            ><a href="#">Privacy policy</a><a href="#">Terms of engagement</a>
+          </nav>
+        </div>
+        <div class="fw" aria-hidden="true">Doodle Developers</div>
+        <div class="fz">
+          <span>Engineered by Doodle Developers. Operated by Cloudemy.</span
+          ><span>© 2026 Doodle Developers. All rights reserved.</span
+          ><a href={home + "#top"}>Back to top</a>
+        </div>
+      </div>
+    </footer>

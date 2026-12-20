@@ -1,41 +1,27 @@
 ---
-interface Props {
-  isHomepage?: boolean;
-}
-
-const { isHomepage = false } = Astro.props;
-const links = [
-  { label: "Products", home: "#products", route: "/products/" },
-  { label: "Services", home: "#services", route: "/services/" },
-  { label: "Process", home: "#process", route: "/process/" },
-  { label: "Work", home: "#work", route: "/work/" },
-];
-const contactHref = isHomepage ? "#contact" : "/contact/";
+interface Props { isHomepage?: boolean; ctaHref?: string; ctaLabel?: string; }
+const { isHomepage = false, ctaHref = "/#contact", ctaLabel = "Tell us your idea" } = Astro.props;
+const home = isHomepage ? "" : "/";
 ---
 
-<header class="site-header">
-  <div class="header-inner shell">
-    <a class="brand" href="/" aria-label="Doodle Developers home">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
-      <span>Doodle <strong>Developers</strong></span>
-    </a>
-
-    <nav class="desktop-nav" aria-label="Main navigation">
-      {links.map((link) => <a href={isHomepage ? link.home : link.route}>{link.label}</a>)}
+<nav class="top" aria-label="Primary">
+      <a class="doodle-nav-brand" href="/"
+        ><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+          <circle cx="13" cy="13" r="13" fill="#f4efe9" />
+          <path
+            d="M8 7h5a6 6 0 010 12H8V7z"
+            fill="none"
+            stroke="#000"
+            stroke-width="2.2"
+          /></svg
+        >Doodle Developers</a
+      >
+      <div class="l">
+        <a href={home + "#products"}>Products</a><a href="/services/" aria-current={isHomepage ? undefined : "page"}>Services</a>
+        <a href={home + "#lifecycle"}>Process</a><a href={home + "#proof"}>Selected work</a>
+      </div>
+      <a class="btn p" href={ctaHref}
+        >{ctaLabel}<svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 17 17 7M8 7h9v9" /></svg
+      ></a>
     </nav>
-
-    <a class="button button-dark header-cta" href={contactHref}>
-      Contact <span class="arrow" aria-hidden="true">↗</span>
-    </a>
-
-    <details class="mobile-nav">
-      <summary aria-label="Open navigation menu">
-        <span></span><span></span>
-      </summary>
-      <nav aria-label="Mobile navigation">
-        {links.map((link) => <a href={isHomepage ? link.home : link.route}>{link.label}</a>)}
-        <a href={contactHref}>Contact</a>
-      </nav>
-    </details>
-  </div>
-</header>

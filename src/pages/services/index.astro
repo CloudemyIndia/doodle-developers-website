@@ -1,0 +1,46 @@
+---
+import { getEntry } from "astro:content";
+import reference from "../../../docs/doodle-services.html?raw";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { servicesSchema } from "../../content/services-schema";
+import source from "../../content/services/index.json";
+import "../../styles/services.css";
+
+const entry = import.meta.env.DEV ? undefined : await getEntry("services", "index");
+if (!import.meta.env.DEV && !entry) throw new Error("Services content is missing.");
+const page = entry?.data ?? servicesSchema.parse(source);
+const mainStart = reference.indexOf('<main id="main">');
+const mainEnd = reference.indexOf("</main>", mainStart);
+const referenceMain = reference.slice(mainStart + '<main id="main">'.length, mainEnd);
+const serviceNav = (reference.match(/<div class="sx" id="sx"[\s\S]*?<\/div>/)?.[0] ?? "")
+  .replace('<div class="sx"', '<nav class="sx"')
+  .replace("</div>", "</nav>");
+const svgDefinitions = reference.match(/<svg width="0" height="0"[\s\S]*?<\/svg>/)?.[0] ?? "";
+const interactionStart = reference.lastIndexOf("<script>");
+const productTemplatesStart = reference.indexOf('<div hidden id="tpls">');
+const productTemplates = reference.slice(productTemplatesStart, interactionStart);
+const interactionScript = reference.slice(interactionStart + "<script>".length, reference.indexOf("</script>", interactionStart));
+if (!mainStart || mainEnd < mainStart || !serviceNav || !svgDefinitions || !productTemplates || !interactionScript) {
+  throw new Error("The services design reference is missing required page markup or interactions.");
+}
+const referenceExtras = `${svgDefinitions}<i id="pb" aria-hidden="true"></i><div id="cur" aria-hidden="true"></div>${serviceNav}${productTemplates}<script>${interactionScript}</script>`;
+const canonical = "/services/";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: page.hero.title,
+  description: page.seo.description,
+  url: new URL(canonical, Astro.site).href,
+  isPartOf: { "@type": "WebSite", name: "Doodle Developers", url: Astro.site?.href },
+};
+---
+<SiteLayout title={page.seo.title} description={page.seo.description} canonical={canonical} ogTitle={page.seo.title} ogDescription={page.seo.description} structuredData={structuredData}>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <SiteHeader />
+  <main id="main-content" class="services-reference-page" set:html={referenceMain} />
+  <div set:html={referenceExtras} />
+  <SiteFooter />
+</SiteLayout>
+

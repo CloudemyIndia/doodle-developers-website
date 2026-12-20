@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "title": "Software Product Development Services | Doodle Developers",
+    "description": "Product strategy, interface design and software engineering for MVPs, SaaS, mobile, AI, commerce and custom systems. See how we approach the hard decisions."
+  },
+  "hero": {
+    "title": "Software product development services",
+    "intro": "A product is more than its interface. We shape the workflow, model the rules behind it and connect the systems that make it work in production.",
+    "cta": "Discuss your product",
+    "secondary": "Explore engineering areas"
+  },
+  "offers": {
+    "title": "Engineering starts with the system around the feature.",
+    "intro": "Our software product development services span six engineering areas. Each one changes the data, failure modes and architectural decisions to resolve.",
+    "items": [
+      {
+        "id": "mvp",
+        "title": "MVP development",
+        "description": "Shape a first release around one complete user task. Set the boundary between what must work on day one and what evidence can decide later.",
+        "surface": "Workflow, scope and release boundary",
+        "capabilities": ["Map the user task and its exceptions", "Separate release needs from later hypotheses", "Trace each requirement to something testable"],
+        "decision": "What must be true for this release to count?",
+        "decisionDetail": "For a booking flow, that means deciding what happens when a slot is taken during checkout, a payment is delayed or a user retries. The smallest useful release still needs a complete answer to those states.",
+        "visual": "mvp",
+        "diagramLabel": "One user task, with its failure paths made explicit"
+      },
+      {
+        "id": "saas",
+        "title": "SaaS and web application development",
+        "description": "Build browser products around clear ownership and permissions. Account boundaries, roles, billing and integrations shape the data model as much as the screens do.",
+        "surface": "Tenancy, identity and domain boundaries",
+        "capabilities": ["Model organisations, users and roles", "Define access at the API and data boundary", "Connect billing and external services to product state"],
+        "decision": "Which account owns this record, and who can change it?",
+        "decisionDetail": "A role hidden in the interface is not an access rule. Each operation must resolve the caller, account boundary and permitted action on the server before data changes.",
+        "visual": "saas",
+        "diagramLabel": "Account and permission boundaries across the product"
+      },
+      {
+        "id": "mobile",
+        "title": "Mobile app development",
+        "description": "Treat the app and its backend as one product. Plan what the device stores, what the server owns and how the experience recovers after a lost connection or interrupted session.",
+        "surface": "Device state, APIs and synchronisation",
+        "capabilities": ["Connect iOS and Android journeys to shared services", "Handle retries, delayed responses and offline transitions", "Plan signing, release tracks and rollout checks"],
+        "decision": "What should the app show when the network disappears?",
+        "decisionDetail": "A queued action needs an owner, an expiry or retry policy, and a clear way to reconcile with newer server state. Otherwise the same tap can create conflicting records when the connection returns.",
+        "visual": "mobile",
+        "diagramLabel": "The app and server exchanging owned state"
+      },
+      {
+        "id": "ai",
+        "title": "AI product development",
+        "description": "Put AI inside a specific product workflow. Define the inputs, output checks, human review and fallback path before choosing where a model call belongs.",
+        "surface": "Context, evaluation and human control",
+        "capabilities": ["Choose the task and context sent to a model", "Check output against product rules", "Track cost, latency and fallback behavior"],
+        "decision": "When should a person review or override the result?",
+        "decisionDetail": "A useful workflow makes uncertainty visible. The product can validate a response, ask for confirmation or return to a deterministic path when an output is incomplete or the model cannot respond.",
+        "visual": "ai",
+        "diagramLabel": "A model call with validation and a human decision point"
+      },
+      {
+        "id": "commerce",
+        "title": "E-commerce and marketplace development",
+        "description": "Connect catalog, checkout and fulfilment without losing the state of an order. Customer updates, staff actions and payment events must agree when changes arrive late or more than once.",
+        "surface": "Order state, payment and fulfilment events",
+        "capabilities": ["Model catalog, cart and order transitions", "Make payment retries safe to process", "Keep warehouse actions and customer updates consistent"],
+        "decision": "Which system is allowed to advance the order?",
+        "decisionDetail": "A payment provider can confirm after a customer has closed the page. The order workflow needs to accept that event once, check current inventory and send the next fulfilment action without creating a duplicate.",
+        "visual": "commerce",
+        "diagramLabel": "Order events coordinated across storefront, payment and fulfilment"
+      },
+      {
+        "id": "custom",
+        "title": "Custom software development",
+        "description": "Replace a manual or fragmented workflow with software that reflects how the work is actually done, including approvals, existing records and exceptions.",
+        "surface": "Business rules, integration and migration",
+        "capabilities": ["Map roles, handoffs and exception cases", "Connect existing systems through explicit contracts", "Plan data import, reconciliation and audit history"],
+        "decision": "What changes hands, and who remains accountable?",
+        "decisionDetail": "Before automating a handoff, make its input, owner, status and correction path explicit. That keeps an integration failure from becoming a missing business record.",
+        "visual": "custom",
+        "diagramLabel": "Existing tools connected through a defined workflow boundary"
+      }
+    ]
+  },
+  "starting": {
+    "title": "Start from the evidence you already have.",
+    "intro": "Software product development services can begin before a roadmap exists or after a first release. The useful first step is to separate known constraints from assumptions.",
+    "items": [
+      {"title": "A product idea", "description": "Frame the user, the job and the riskiest assumption before committing to a build."},
+      {"title": "A design or backlog", "description": "Trace screens and tickets to roles, data, integrations and failure states."},
+      {"title": "A live product", "description": "Inspect the workflow and existing system before deciding what to extend, replace or leave alone."}
+    ]
+  },
+  "engineering": {
+    "title": "Decisions you can inspect before release.",
+    "intro": "Software product development services need decisions the team can inspect: ownership, failure behavior and how a release can be verified.",
+    "items": [
+      {"title": "Before implementation", "description": "Review the user flow, domain states, data ownership and system boundaries. Mark unresolved choices that can change the estimate or release plan."},
+      {"title": "During implementation", "description": "Walk through the working path and its exceptions. Check permissions, retries, duplicate events and what the user sees when a dependency is unavailable."},
+      {"title": "At release", "description": "Agree how the build is verified, which environment and accounts it needs, and how the team diagnoses and reverses a failed change."}
+    ]
+  },
+  "proof": {
+    "title": "See product decisions in context.",
+    "description": "The engineering behind software product development services changes with the product. FlowAd shows an AI-enabled advertising workflow. SazCars connects app journeys to APIs and live auction updates. The order journey maps storefront events through fulfilment and delivery.",
+    "link": "Explore the engineering examples"
+  },
+  "faq": {
+    "title": "Questions before the first technical conversation",
+    "items": [
+      {"title": "What do software product development services include?", "description": "Software product development services can include product discovery, interface design, architecture, web or mobile engineering, integrations, testing and release preparation. We define the needed work from the product stage and workflow rather than assuming every engagement needs every discipline."},
+      {"title": "Can you work from an idea or an existing application?", "description": "Yes. Work can start with an idea, prototype, backlog or product already in use. The first discussion should identify the user workflow, what exists today and which decisions need evidence before scope is set."},
+      {"title": "How do you estimate cost and timing?", "description": "Scope depends on roles, workflows, integrations, data migration and release constraints. A product with one user role and one data source has different unknowns from a multi-tenant system connected to several external services. We can identify the open questions before estimating the build."},
+      {"title": "Can Doodle extend a product built by another team?", "description": "An existing product can be reviewed before extending it. Access, deployment, test coverage and data ownership need to be understood so that new work fits the current system and does not break a workflow people already use."}
+    ]
+  },
+  "cta": {
+    "title": "Bring the workflow. We’ll map the system around it.",
+    "description": "Share what you are building, where it gets stuck and the decisions already on the table.",
+    "label": "Discuss your product"
+  }
+}
